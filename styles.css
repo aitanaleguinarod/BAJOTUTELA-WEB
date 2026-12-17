@@ -141,7 +141,7 @@
   .model-frame { position: relative; min-height: 410px; background: radial-gradient(ellipse at center, #f8f8f6 0%, #e0e0dc 68%, #d2d2ce 100%); overflow: hidden; }
   model-viewer { width: 100%; height: 410px; background: transparent; --poster-color: transparent; }
   .model-loader { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem; background: #e8e8e5; transition: opacity .4s ease; pointer-events: none; font-size: .62rem; color: var(--graphite); }
-  .model-loader.is-hidden { opacity: 0; }
+  .model-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
   .loader-dot { width: 22px; height: 22px; border: 1px solid #aaa; border-top-color: #171717; border-radius: 50%; animation: spin 1s linear infinite; }
   .model-label { position: absolute; bottom: 1rem; left: 1rem; z-index: 3; color: var(--graphite); font-size: .58rem; }
   .model-fallback { padding: 2rem; text-align: center; font-size: .8rem; }
@@ -270,4 +270,88 @@
     transform-origin: left center;
     pointer-events: none;
   }
+}
+
+
+/* Ajustes de robustez para el visor 3D y la carga progresiva */
+model-viewer {
+  display: block;
+  position: relative;
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+.model-loader {
+  visibility: visible;
+}
+
+.model-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Si JavaScript no llega a inicializar las animaciones, el contenido sigue visible. */
+html.no-js .reveal,
+.reveal.no-animation {
+  opacity: 1;
+  transform: none;
+}
+
+/* Página adicional: recursos y archivo */
+.resources-page { padding-top: 74px; }
+.resources-hero { min-height: min(840px, 90svh); position: relative; display: flex; flex-direction: column; justify-content: center; padding-top: 7rem; padding-bottom: 5rem; border-bottom: 1px solid var(--line); overflow: hidden; }
+.resources-hero::before { content: ""; position: absolute; width: min(55vw, 760px); aspect-ratio: 1; border: 1px solid #dcdcd8; border-radius: 50%; right: -10%; top: 10%; box-shadow: 0 0 0 54px rgba(0,0,0,.012), 0 0 0 108px rgba(0,0,0,.01); pointer-events: none; }
+.resources-hero .hero-meta { top: 2rem; }
+.resources-title { position: relative; z-index: 1; font-family: "DM Sans", sans-serif; font-weight: 600; letter-spacing: -.105em; line-height: .8; font-size: clamp(4.5rem, 14vw, 12.5rem); margin: 0 0 3rem -.06em; }
+.resources-title span { color: transparent; -webkit-text-stroke: 1.5px var(--black); }
+.resources-title sup { font: .7rem "DM Mono", monospace; letter-spacing: 0; vertical-align: top; margin-left: .6rem; }
+.resources-intro { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: end; gap: 2rem; max-width: 1000px; }
+.resources-intro > p:first-child { max-width: 550px; font: clamp(1.25rem, 2.4vw, 2rem)/1.3 "Playfair Display", Georgia, serif; margin: 0; }
+.resources-note { color: var(--mid); font-size: .6rem; margin: 0; }
+.resources-section { padding-top: 4rem; padding-bottom: clamp(5rem, 10vw, 9rem); }
+.resources-heading { display: grid; grid-template-columns: 1fr minmax(260px, .55fr); gap: 3rem; align-items: end; padding: 4rem 0 3rem; }
+.resource-list { border-top: 1px solid var(--line); }
+.resource-item { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 2rem; padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
+.resource-number { color: var(--mid); padding-top: .2rem; }
+.resource-type { color: var(--mid); font-size: .62rem; margin: 0 0 .8rem; }
+.resource-content h3, .resource-card h3 { font: clamp(1.5rem, 2.7vw, 2.5rem)/1.12 "Playfair Display", Georgia, serif; letter-spacing: -.035em; margin: 0 0 .8rem; }
+.resource-content > p:not(.resource-type), .resource-card > p:not(.resource-type) { color: var(--graphite); max-width: 680px; font-size: .9rem; }
+.resource-link { display: inline-flex; gap: 1.2rem; align-items: center; border-bottom: 1px solid var(--black); padding: .6rem 0 .4rem; margin-top: .35rem; font-size: .78rem; }
+.resource-link span { transition: transform .2s ease; }
+.resource-link:hover span { transform: translate(3px, -3px); }
+.resources-tinted { background: #ededeb; }
+.resources-tinted .resource-list { border-color: #c9c9c5; }
+.resources-tinted .resource-item { border-color: #c9c9c5; }
+.resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.resource-card { min-height: 330px; padding: 1.6rem; border: 1px solid #c9c9c5; display: flex; flex-direction: column; align-items: flex-start; }
+.resource-card h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+.resource-card .resource-link { margin-top: auto; }
+.resources-disclaimer { color: var(--mid); font-size: .6rem; line-height: 1.8; max-width: 760px; margin: 3rem 0 0; }
+@media (max-width: 900px) {
+  .resources-heading { grid-template-columns: 1fr .75fr; gap: 2rem; }
+  .resource-grid { grid-template-columns: 1fr 1fr; }
+  .resource-card:last-child { grid-column: 1 / -1; min-height: 260px; }
+}
+@media (max-width: 680px) {
+  .resources-page { padding-top: 64px; }
+  .resources-hero { min-height: 760px; padding-top: 7rem; padding-bottom: 4rem; }
+  .resources-hero .hero-meta { top: 1.5rem; font-size: .58rem; }
+  .resources-title { font-size: clamp(4rem, 18vw, 7rem); margin-bottom: 2rem; }
+  .resources-hero::before { width: 100vw; right: -48%; top: 20%; }
+  .resources-intro { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .resources-section { padding-top: 3rem; padding-bottom: 4.5rem; }
+  .resources-heading { grid-template-columns: 1fr; gap: 1.5rem; padding: 3rem 0 2rem; }
+  .resource-item { grid-template-columns: 50px minmax(0, 1fr); gap: 1rem; padding: 1.7rem 0; }
+  .resource-content h3 { font-size: 1.65rem; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .resource-card, .resource-card:last-child { grid-column: auto; min-height: 0; padding: 1.4rem; }
+  .resource-card .resource-link { margin-top: 1rem; }
+}
+
+/* Mantener visible la portada de Bajo Tutela */
+.hero .reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
 }

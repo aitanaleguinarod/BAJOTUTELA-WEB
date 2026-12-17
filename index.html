@@ -13,7 +13,6 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
-    
     @theme {
       --color-paper: #f5f5f3;
       --color-white-soft: #ffffff;
@@ -41,6 +40,7 @@
       <a href="#control">El control</a>
       <a href="#centros">Los centros</a>
       <a href="#memoria">La memoria</a>
+      <a href="recursos.html">Recursos</a>
     </nav>
   </header>
 
@@ -196,9 +196,39 @@
       <div class="archive-object reveal">
         <div class="model-frame">
           <div class="model-loader" id="model-loader"><span class="loader-dot"></span><span class="mono">PREPARANDO EL ARCHIVO…</span></div>
-          <model-viewer id="archive-model" src="assets/models/archivo.glb" alt="Modelo 3D abstracto de una caja de archivo documental en tonos grises" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="12deg" shadow-intensity="0.35" exposure="0.9" interaction-prompt="none" loading="eager" reveal="auto">
+          <model-viewer id="archive-model" src="./assets/models/archivo.glb" alt="Modelo 3D abstracto de una caja de archivo documental en tonos grises" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="12deg" shadow-intensity="0.35" exposure="0.9" interaction-prompt="none" loading="eager" reveal="auto">
             <div slot="error" class="model-fallback">Vista 3D no disponible. El archivo documental sigue siendo accesible en el resto de la página.</div>
           </model-viewer>
+          <script>
+            (() => {
+              const model = document.getElementById("archive-model");
+              const loader = document.getElementById("model-loader");
+
+              if (!model || !loader) return;
+
+              const hideLoader = () => {
+                loader.classList.add("is-hidden");
+                loader.setAttribute("aria-hidden", "true");
+              };
+
+              model.addEventListener("load", hideLoader);
+              model.addEventListener("error", () => {
+                hideLoader();
+                console.error(
+                  "No se ha podido cargar el modelo 3D. Comprueba que existe el archivo:",
+                  model.getAttribute("src")
+                );
+              });
+
+              // Si el modelo ya se ha cargado antes de registrar los eventos.
+              if (model.loaded) hideLoader();
+
+              // Evita dejar la pantalla de carga bloqueada si falla la descarga.
+              window.setTimeout(() => {
+                if (!model.loaded) hideLoader();
+              }, 12000);
+            })();
+          </script>
           <span class="model-label mono">OBJETO 3D / RECREACIÓN</span>
         </div>
         <div class="archive-object-copy">
