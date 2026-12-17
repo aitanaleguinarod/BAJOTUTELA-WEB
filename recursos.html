@@ -10,6 +10,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-paper: #f5f5f3;
+      --color-white-soft: #ffffff;
+      --color-black-soft: #171717;
+      --color-graphite: #444444;
+      --color-grey-mid: #8c8c89;
+      --color-grey-line: #d7d7d3;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: "DM Sans", Arial, sans-serif;
+      --font-record: "DM Mono", monospace;
+    }
+  </style>
 </head>
 <body class="bg-paper text-black-soft font-body">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -50,7 +64,7 @@
     <section class="resources-section resources-tinted section-pad" aria-labelledby="archives-title">
       <div class="section-label mono"><span>02</span><span>Consultar documentos</span></div>
       <div class="resources-heading"><h2 id="archives-title" class="section-title">El rastro<br><em>documental.</em></h2><p class="section-lead">Repositorios y fuentes primarias para localizar expedientes, registros, publicaciones y materiales conservados en archivos públicos.</p></div>
-      <div class="resource-grid">
+      <div class="resource-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         <article class="resource-card"><p class="resource-type mono">ARCHIVO ESTATAL</p><h3>Portal de Archivos Españoles · PARES</h3><p>Buscador de descripciones archivísticas y fondos documentales. Incluye la ficha institucional del Patronato.</p><a class="resource-link" href="https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/160148" target="_blank" rel="noopener noreferrer">Consultar la ficha del Patronato <span aria-hidden="true">↗</span></a></article>
         <article class="resource-card"><p class="resource-type mono">MINISTERIO DE CULTURA</p><h3>Bases de datos y guías de fuentes</h3><p>Acceso a catálogos de archivos, guías documentales y herramientas para continuar la búsqueda en otros fondos.</p><a class="resource-link" href="https://www.cultura.gob.es/cultura/archivos/bases-de-datos.html" target="_blank" rel="noopener noreferrer">Explorar los recursos de archivos <span aria-hidden="true">↗</span></a></article>
         <article class="resource-card"><p class="resource-type mono">MEMORIA DEMOCRÁTICA</p><h3>Centro Documental de la Memoria Histórica</h3><p>Portal de bases de datos y documentación relacionada con víctimas, represión y memoria histórica.</p><a class="resource-link" href="https://www.cultura.gob.es/cultura/areas/archivos/mc/archivos/cdmh/bases-de-datos.html" target="_blank" rel="noopener noreferrer">Acceder a sus bases de datos <span aria-hidden="true">↗</span></a></article>
