@@ -27,7 +27,7 @@
   .skip-link:focus { transform: translateY(0); }
   .section-pad { padding-inline: var(--page-gutter); }
   .mono, .eyebrow { font-family: "DM Mono", monospace; font-size: .68rem; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
-  .site-header { height: 74px; padding: 0 var(--page-gutter); display: flex; align-items: center; gap: 1.4rem; border-bottom: 1px solid var(--line); background: rgba(245,245,243,.94); position: absolute; z-index: 100; inset: 0 0 auto; }
+  .site-header { height: 74px; padding: 0 var(--page-gutter); display: flex; align-items: center; gap: 1.4rem; border-bottom: 1px solid var(--line); background: rgba(245,245,243,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); position: fixed; z-index: 1000; inset: 0 0 auto; }
   .wordmark { font-family: "DM Sans", sans-serif; font-size: 1.3rem; line-height: 1; font-weight: 700; letter-spacing: -.09em; white-space: nowrap; }
   .wordmark span { font-weight: 400; padding-left: .14em; }
   .header-caption { margin: 0 auto 0 1.3rem; color: var(--graphite); font: .64rem "DM Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
@@ -354,4 +354,77 @@ html.no-js .reveal,
   opacity: 1 !important;
   visibility: visible !important;
   transform: none !important;
+}
+
+
+/* Accesibilidad y estados interactivos comunes. */
+@layer components {
+  .site-nav a:focus-visible,
+  .resource-link:focus-visible,
+  .source-button:focus-visible,
+  .back-top:focus-visible,
+  .scroll-cue:focus-visible,
+  .wordmark:focus-visible,
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: 5px;
+  }
+
+  .menu-toggle {
+    cursor: pointer;
+  }
+
+  .resource-link,
+  .source-button,
+  .back-top,
+  .scroll-cue,
+  .site-nav a {
+    transition: color .2s ease, opacity .2s ease;
+  }
+
+  .resource-link:hover,
+  .source-button:hover,
+  .back-top:hover,
+  .scroll-cue:hover,
+  .site-nav a:hover {
+    color: var(--graphite);
+  }
+}
+
+/* El pin solo se activa en escritorio desde GSAP; el móvil mantiene flujo natural. */
+@media (max-width: 680px) {
+  .pinned-inner {
+    position: relative;
+  }
+}
+
+/* Fallback visual cuando JavaScript o las bibliotecas externas no están disponibles. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}
+
+
+/* Navegación fija: evita que los enlaces internos queden ocultos bajo la cabecera. */
+@layer base {
+  html {
+    scroll-padding-top: 86px;
+  }
+
+  [id] {
+    scroll-margin-top: 86px;
+  }
+}
+
+@media (max-width: 680px) {
+  html {
+    scroll-padding-top: 74px;
+  }
+
+  [id] {
+    scroll-margin-top: 74px;
+  }
 }

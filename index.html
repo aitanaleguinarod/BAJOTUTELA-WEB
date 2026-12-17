@@ -14,25 +14,25 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @theme {
-      --color-paper: #f5f5f3;
-      --color-white-soft: #ffffff;
-      --color-black-soft: #171717;
-      --color-graphite: #444444;
-      --color-grey-mid: #8c8c89;
-      --color-grey-line: #d7d7d3;
-      --font-display: "Playfair Display", Georgia, serif;
-      --font-body: "DM Sans", Arial, sans-serif;
-      --font-record: "DM Mono", monospace;
+      --color-hueso: #f5f5f3;
+      --color-blanco-archivo: #ffffff;
+      --color-tinta: #171717;
+      --color-grafito: #444444;
+      --color-ceniza: #8c8c89;
+      --color-linea: #d7d7d3;
+      --font-titular: "Playfair Display", Georgia, serif;
+      --font-cuerpo: "DM Sans", Arial, sans-serif;
+      --font-ficha: "DM Mono", monospace;
     }
   </style>
   <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 </head>
-<body class="bg-paper text-black-soft font-body">
+<body class="bg-hueso text-tinta font-cuerpo">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header" id="top">
     <a class="wordmark" href="#top" aria-label="Bajo tutela, inicio">BT<span>—</span></a>
     <p class="header-caption">Memoria documental · 1941—1985</p>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
       <span></span><span></span><span></span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
@@ -199,36 +199,6 @@
           <model-viewer id="archive-model" src="./assets/models/archivo.glb" alt="Modelo 3D abstracto de una caja de archivo documental en tonos grises" camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="12deg" shadow-intensity="0.35" exposure="0.9" interaction-prompt="none" loading="eager" reveal="auto">
             <div slot="error" class="model-fallback">Vista 3D no disponible. El archivo documental sigue siendo accesible en el resto de la página.</div>
           </model-viewer>
-          <script>
-            (() => {
-              const model = document.getElementById("archive-model");
-              const loader = document.getElementById("model-loader");
-
-              if (!model || !loader) return;
-
-              const hideLoader = () => {
-                loader.classList.add("is-hidden");
-                loader.setAttribute("aria-hidden", "true");
-              };
-
-              model.addEventListener("load", hideLoader);
-              model.addEventListener("error", () => {
-                hideLoader();
-                console.error(
-                  "No se ha podido cargar el modelo 3D. Comprueba que existe el archivo:",
-                  model.getAttribute("src")
-                );
-              });
-
-              // Si el modelo ya se ha cargado antes de registrar los eventos.
-              if (model.loaded) hideLoader();
-
-              // Evita dejar la pantalla de carga bloqueada si falla la descarga.
-              window.setTimeout(() => {
-                if (!model.loaded) hideLoader();
-              }, 12000);
-            })();
-          </script>
           <span class="model-label mono">OBJETO 3D / RECREACIÓN</span>
         </div>
         <div class="archive-object-copy">
